@@ -1,0 +1,14 @@
+﻿@model List<Vehicle>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h3>Vehicles Available Today</h3>
+
+<div class="d-flex flex-wrap">
+    @foreach (var v in Model)
+    {
+        <partial name="_VehicleCard" model="v" />
+    }
+</div>

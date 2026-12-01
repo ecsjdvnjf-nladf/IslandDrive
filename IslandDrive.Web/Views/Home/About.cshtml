@@ -1,0 +1,24 @@
+﻿@using IslandDrive.Web.Controllers;
+@model List<OpeningHours>
+@{
+    ViewData["Title"] = "Home";
+}
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>Hours</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr class="@(o.Day == DateTime.Now.DayOfWeek ? "table-primary": null)">
+                    <td>@o.Day</td>
+                    <td>@o.Open - @o.Close</td>
+                </tr>
+            }
+        </tbody>
+    </table>

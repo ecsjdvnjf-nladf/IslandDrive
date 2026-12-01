@@ -1,0 +1,11 @@
+﻿@model List<IslandDrive.Web.Models.Vehicle>
+@{
+    ViewData["Title"] = "Home";
+}
+    <h1>Vehicles</h1>
+    @foreach (var v in Model)
+    {
+         <p>@v.Year @v.Make @v.Model</p>
+    }
+
+    <vc:available-today count="3"></vc:available-today>

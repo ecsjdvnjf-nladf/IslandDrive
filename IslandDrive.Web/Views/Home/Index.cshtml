@@ -1,0 +1,12 @@
+﻿@{
+    var today = DateTime.Now.DayOfWeek;
+    bool Weekend = today == DayOfWeek.Friday || today == DayOfWeek.Saturday || today == DayOfWeek.Sunday;
+}
+
+ <h2>Welcome @(User.Identity?.IsAuthenticated == true? "," + User.Identity.Name: " ")</h2>
+@if (Weekend)
+{
+    <div class ="alert alert-info">Weekend Special!</div>
+}
+
+<vc:available-today count="3"></vc:available-today>

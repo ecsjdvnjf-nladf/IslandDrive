@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="IslandDrive.Tests/IslandDrive.Tests.csproj" />
+  <Project Path="IslandDrive.Web/IslandDrive.Web.csproj" />
+  <Project Path="IslandDrive/IslandDrive.csproj" />
+</Solution>

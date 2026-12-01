@@ -1,0 +1,8 @@
+﻿@model Vehicle
+<div class="card" style="width:20%">
+    <div class="card-body">
+        <h3> @Model.Year @Model.Make @Model.Model</h3>
+        <p>$@Model.DailyRate.ToString("NO")JMD per day</p>
+        <a asp-controller="Vehicle" asp-action="Details" asp-route-id="@Model.Id"> Vehicle Details</a>
+    </div>
+</div>

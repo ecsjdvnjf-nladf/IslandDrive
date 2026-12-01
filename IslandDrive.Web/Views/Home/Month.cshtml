@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+@{
+    var prev = Model.First.AddMonths(-1); var next = Model.First.AddMonths(1);
+}
+
+<a asp-route="calendar" asp-route-year="@prev.Year" asp-route-month="@prev.Month">Previous</a>
+<a asp-route="calendar" asp-route-year="@next.Year" asp-route-month="@next.Month">Next</a>
