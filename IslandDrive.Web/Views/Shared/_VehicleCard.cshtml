@@ -1,8 +1,17 @@
-﻿@model Vehicle
-<div class="card" style="width:20%">
-    <div class="card-body">
-        <h3> @Model.Year @Model.Make @Model.Model</h3>
-        <p>$@Model.DailyRate.ToString("NO")JMD per day</p>
-        <a asp-controller="Vehicle" asp-action="Details" asp-route-id="@Model.Id"> Vehicle Details</a>
-    </div>
-</div>
+@model Vehicle
+@{
+    var mainPhoto = Model.Photos?.FirstOrDefault(p => p.IsMain)
+                    ?? Model.Photos?.FirstOrDefault();
+}
+
+<article class="vehicle-card">
+    @if (mainPhoto != null)
+    {
+        <img src="~/images/@mainPhoto.FileName" alt="@Model.Year @Model.Make @Model.Model" />
+    }
+    <h3 class="vehicle-card__title">@Model.Year @Model.Make @Model.Model</h3>
+    <p class="vehicle-card__price">$@Model.DailyRate.ToString("N0") JMD per day</p>
+    <a asp-controller="Vehicle" asp-action="Details" asp-route-id="@Model.Id" class="button button--primary button--small">
+        Vehicle Details
+    </a>
+</article>
