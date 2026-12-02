@@ -30,6 +30,9 @@ public class HomeController : Controller
 
         return View(open);
     }
-  
+      public IActionResult StyleGuide()
+    {
+    return View();
+    }
 }
   public record OpeningHours(DayOfWeek Day, string Open, string Close);
