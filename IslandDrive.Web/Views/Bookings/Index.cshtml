@@ -1,0 +1,31 @@
+@model IReadOnlyList<Booking>
+@{ ViewData["Title"] = "Bookings"; }
+<h1>Bookings</h1>
+<table class="table">
+    <thead><tr><th>Vehicle</th><th>Pickup</th><th>Return</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var booking in Model)
+    {
+        <tr>
+            <td>@booking.VehicleId</td><td>@booking.PickUp</td><td>@booking.Return</td><td>@booking.Status</td>
+            <td>
+                @if (User.IsInRole("Customer") && booking.Status == "Booked")
+                {
+                    <form asp-action="Cancel" method="post"><input type="hidden" name="id" value="@booking.Id" /><button class="btn btn-sm btn-danger">Cancel</button></form>
+                }
+                @if (User.IsInRole("Agent") || User.IsInRole("Admin"))
+                {
+                    @if (booking.Status == "Booked")
+                    {
+                        <form asp-action="CheckOut" method="post" class="d-inline"><input type="hidden" name="id" value="@booking.Id" /><button class="btn btn-sm btn-primary">Check out</button></form>
+                    }
+                    @if (booking.Status == "CheckedOut" && (User.IsInRole("Admin") || booking.CheckoutAgentId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value))
+                    {
+                        <form asp-action="CheckIn" method="post" class="d-inline"><input type="hidden" name="id" value="@booking.Id" /><button class="btn btn-sm btn-secondary">Check in</button></form>
+                    }
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
