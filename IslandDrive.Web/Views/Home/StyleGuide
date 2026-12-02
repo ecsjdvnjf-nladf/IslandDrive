@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Style Guide";
+}
+
+<h1>IslandDrive Style Guide</h1>
+<p>Design system, components, and responsive states for IslandDrive.</p>
+
+<section class="styleguide-section">
+    <h2>1. Brand Colours</h2>
+    <div class="swatch-row">
+        <div class="swatch swatch--primary">Primary<br>#3E97C9</div>
+        <div class="swatch swatch--secondary">Secondary<br>#DAC28A</div>
+        <div class="swatch swatch--accent">Accent<br>#b4b3a0</div>
+        <div class="swatch swatch--mist">Mist<br>#86a5b5</div>
+        <div class="swatch swatch--background">Background<br>#faf6ec</div>
+        <div class="swatch swatch--text">Text / Hover<br>#0c1e3f</div>
+    </div>
+</section>
+
+<section class="styleguide-section">
+    <h2>2. Type Scale</h2>
+    <h1>Heading 1 (39px)</h1>
+    <h2>Heading 2 (31px)</h2>
+    <h3>Heading 3 (25px)</h3>
+    <h4>Heading 4 (20px)</h4>
+    <p>Body text (16px, line-height 1.5). Clear hierarchy between headings and body copy.</p>
+</section>
+
+<section class="styleguide-section">
+    <h2>3. Buttons and States</h2>
+    <p>
+        <button type="button" class="button button--primary">Primary Button</button>
+        <button type="button" class="button button--secondary">Secondary Button</button>
+        <button type="button" class="button button--danger">Danger Button</button>
+        <button type="button" class="button button--primary button--small">Small Button</button>
+        <button type="button" class="button button--primary" disabled>Disabled Button</button>
+    </p>
+</section>
+
+<section class="styleguide-section">
+    <h2>4. Status Badges</h2>
+    <p>
+        <span class="status-badge status-badge--active">Active</span>
+        <span class="status-badge status-badge--inmaintenance">InMaintenance</span>
+        <span class="status-badge status-badge--retired">Retired</span>
+    </p>
+    <p>
+        <span class="status-badge status-badge--booked">Booked</span>
+        <span class="status-badge status-badge--checkedout">CheckedOut</span>
+        <span class="status-badge status-badge--checkedin">CheckedIn</span>
+        <span class="status-badge status-badge--cancelled">Cancelled</span>
+    </p>
+</section>
+
+<section class="styleguide-section">
+    <h2>5. Form Controls and ASP.NET Validation States</h2>
+    <form class="booking-form">
+        <div class="validation-summary-errors">
+            <ul>
+                <li>Please fix the errors highlighted below before submitting.</li>
+            </ul>
+        </div>
+
+        <div class="mb-3">
+            <label for="sg-pickup" class="form-label">Valid Input (Pickup Date)</label>
+            <input id="sg-pickup" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label for="sg-plate" class="form-label">Invalid Input (Licence Plate)</label>
+            <input id="sg-plate" type="text" class="form-control input-validation-error" value="INVALID" />
+            <span class="field-validation-error">Plate must be four digits followed by two capital letters (e.g. 5821 HK).</span>
+        </div>
+    </form>
+</section>
+
+<section class="styleguide-section">
+    <h2>6. Vehicle Card</h2>
+    <div class="vehicle-grid">
+        <article class="vehicle-card">
+            <img src="~/favicon.ico" alt="2024 Honda CR-V sample vehicle" />
+            <h3 class="vehicle-card__title">2024 Honda CR-V</h3>
+            <p><span class="status-badge status-badge--active">Active</span></p>
+            <p class="vehicle-card__price">J$12,500 / day</p>
+            <a href="#main" class="button button--primary button--small">View Details</a>
+        </article>
+    </div>
+</section>
