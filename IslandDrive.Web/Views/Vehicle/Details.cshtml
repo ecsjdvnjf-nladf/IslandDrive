@@ -1,6 +1,49 @@
-﻿@model IslandDrive.Web.Models.Vehicle
+@model IslandDrive.Web.Models.Vehicle
 @{
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = $"{Model.Year} {Model.Make} {Model.Model}";
+    var mainPhoto = Model.Photos?.FirstOrDefault(p => p.IsMain)
+                    ?? Model.Photos?.FirstOrDefault();
+    var galleryPhotos = Model.Photos?
+        .OrderByDescending(p => p.IsMain)
+        .ThenBy(p => p.Id)
+        .ToList() ?? new List<VehiclePhoto>();
 }
-<h2>@Model.Year @Model.Make @Model.Model</h2>
-<h4>Licence Plate: @Model.Plate</h4>
+
+<section class="vehicle-details">
+    <h2>@Model.Year @Model.Make @Model.Model</h2>
+    <p><strong>Licence Plate:</strong> @Model.Plate</p>
+    <p><strong>Category:</strong> @Model.Category</p>
+    <p><strong>Daily Rate:</strong> $@Model.DailyRate.ToString("N0") JMD per day</p>
+
+    @if (mainPhoto != null)
+    {
+        <div class="vehicle-details__hero">
+            <img src="~/images/@mainPhoto.FileName"
+                 alt="@Model.Year @Model.Make @Model.Model main photo" />
+        </div>
+    }
+
+    @if (galleryPhotos.Any())
+    {
+        <h3>Photos (@galleryPhotos.Count)</h3>
+        <div class="vehicle-grid">
+            @foreach (var photo in galleryPhotos)
+            {
+                <figure class="vehicle-card">
+                    <img src="~/images/@photo.FileName"
+                         alt="@Model.Year @Model.Make @Model.Model — @System.IO.Path.GetFileNameWithoutExtension(photo.FileName)" />
+                    <figcaption>
+                        @if (photo.IsMain)
+                        {
+                            <span class="status-badge status-badge--active">Main Photo</span>
+                        }
+                        else
+                        {
+                            <span>@System.IO.Path.GetFileNameWithoutExtension(photo.FileName)</span>
+                        }
+                    </figcaption>
+                </figure>
+            }
+        </div>
+    }
+</section>
