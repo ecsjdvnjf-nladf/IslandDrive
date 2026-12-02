@@ -3,17 +3,21 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - IslandDrive</title>
+    <title>@ViewData["Title"] - RentalDriver</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)"> 
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700&display=swap](https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700&display=swap)" rel="stylesheet">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/IslandDrive.Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/RentalDriver.styles.css" asp-append-version="true" />
 </head>
+    
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+<header class="site-header">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light  border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">IslandDrive</a>
+                <a class="navbar-brand site-header__wordmark" asp-area="" asp-controller="Home" asp-action="Index">RentalDriver</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -21,53 +25,27 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Island Drive</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">About</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
-
-                            @if (User.Identity == null || !User.Identity.IsAuthenticated)
-                            {
-                                <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path@Context.Request.QueryString">Log in</a></li>
-                                <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">Sign up</a></li>
-                            }
-
-                            else
-                            {
-                                if (User.IsInRole("Customer"))
-                                {
-                                    <li class="nav-item"><a class="nav-link" asp-controller="Booking" asp-action="Index">My bookings</a></li>
-                                }
-
-                                if (User.IsInRole("Agent"))
-                                {
-                                    <li class="nav-item"><a class="nav-link" asp-controller="Vehicle" asp-action="Add">Add Vehicle Now</a></li>
-                                }
-
-                                if (User.IsInRole("Admin"))
-                                {
-                                      <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index">Administration</a></li>
-                                }
-                                <li class="nav-item"><form asp-controller="Account" asp-action="Logout" method="post"><button class="nav-link btn btn-link">Log out</button></form></li>
-                            }
-                        </ul>
+                    </ul>
                 </div>
             </div>
         </nav>
     </header>
     <div class="container">
         <main role="main" class="pb-3">
-            @if (TempData["Message"] != null)
-                {
-                    <div class="alert alert-success">@TempData["Message"]</div>
-                }
-                @RenderBody()
+            @RenderBody()
         </main>
     </div>
 
-  <partial name ="_Footer"/>
- 
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - RentalDriver - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
